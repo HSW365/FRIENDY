@@ -45,4 +45,4 @@ Set in Supabase → project `friendy` → Edge Functions → Secrets:
 
 `mobile/www/index.html` still uses the old email-only sign-in. The API now requires a password, so port the new auth screens into the mobile build before the next TestFlight upload.
 
-Support: hsw365media@gmail.com
+Support: info@hsw365.net

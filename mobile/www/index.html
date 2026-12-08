@@ -687,7 +687,7 @@ async function confirmNativePurchase() {
       updateUI();
       showToast('Welcome to Friendy! Pick your friend.', true);
     } else {
-      err.textContent = data.error || 'Purchase succeeded but activation failed — contact support@hoodstar365.com.';
+      err.textContent = data.error || 'Purchase succeeded but activation failed — contact info@hsw365.net.';
       err.classList.add('show');
     }
   } catch (e) {
@@ -743,7 +743,7 @@ async function deleteAccount() {
     if (res.ok) {
       showToast('Your account has been deleted.', true);
     } else {
-      showToast('Account data cleared locally. Contact support@hoodstar365.com if issues remain.', false);
+      showToast('Account data cleared locally. Contact info@hsw365.net if issues remain.', false);
     }
   } catch (e) {
     showToast('Could not reach the server — signed you out locally.', false);
