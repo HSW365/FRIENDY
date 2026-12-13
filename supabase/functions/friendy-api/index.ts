@@ -37,9 +37,9 @@ const PLANS: Record<string, { cents: number; yearCents: number; rank: number; fr
 };
 
 const STRIPE_LINKS: Record<string, string> = {
-  basic: "https://buy.stripe.com/fZu7sLb9tgZ0g2W9ZV3VC04",
-  plus: "https://buy.stripe.com/fZu3cv4L5bEG4keb3Z3VC05",
-  premium: "https://buy.stripe.com/eVq14n6Td2461823Bx3VC06",
+  basic: "https://buy.stripe.com/fZu3cv4L5bEG4keb3Z3VC05",
+  plus: "https://buy.stripe.com/eVq14n6Td2461823Bx3VC06",
+  premium: "https://hsw365.net/cart/48029193797793:1",
 };
 
 const MODEL_STANDARD = Deno.env.get("FRIENDY_MODEL") || "claude-haiku-4-5-20251001";
@@ -790,7 +790,9 @@ Deno.serve(async (req: Request) => {
 
       const view = orderView(order);
       const cardUrl = payMethod === "card"
-        ? `${STRIPE_LINKS[plan]}?prefilled_email=${encodeURIComponent(user.email)}&client_reference_id=${order.id}`
+        ? (STRIPE_LINKS[plan].startsWith("https://hsw365.net/")
+          ? `${STRIPE_LINKS[plan]}?checkout[email]=${encodeURIComponent(user.email)}&attributes[friendy_order]=${order.id}`
+          : `${STRIPE_LINKS[plan]}?prefilled_email=${encodeURIComponent(user.email)}&client_reference_id=${order.id}`)
         : null;
       return json({ order: view, cardUrl, cardAutoActivation: !!STRIPE_WEBHOOK_SECRET });
     }

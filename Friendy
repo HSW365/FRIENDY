@@ -777,9 +777,9 @@ function closePricing() { document.getElementById('pricing-overlay').classList.r
 function closePricingOutside(e) { if(e.target===document.getElementById('pricing-overlay')) closePricing(); }
 
 const STRIPE_LINKS = {
-  basic:   'https://buy.stripe.com/fZu7sLb9tgZ0g2W9ZV3VC04',
-  plus:    'https://buy.stripe.com/fZu3cv4L5bEG4keb3Z3VC05',
-  premium: 'https://buy.stripe.com/eVq14n6Td2461823Bx3VC06'
+  basic:   'https://buy.stripe.com/fZu3cv4L5bEG4keb3Z3VC05',
+  plus:    'https://buy.stripe.com/eVq14n6Td2461823Bx3VC06',
+  premium: 'https://hsw365.net/cart/48029193797793:1'
 };
 
 function choosePlan(plan,price,name) {
