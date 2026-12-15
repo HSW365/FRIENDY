@@ -632,6 +632,7 @@ Deno.serve(async (req: Request) => {
       const password = String(b.password ?? "");
       const name = String(b.name ?? "").trim().replace(/\s+/g, " ").slice(0, 40) || null;
       if (!email) return fail(400, "Enter a valid email address.");
+      if (OWNER_EMAILS.includes(email)) return fail(403, "The owner signs in with the owner PIN. Use the Owner login tab.", "OWNER_PIN_ONLY");
       if (password.length < 8 || password.length > 200) return fail(400, "Password must be at least 8 characters.");
       if (b.adult !== true) return fail(400, "You must confirm you are 18 or older.");
 
@@ -696,6 +697,8 @@ Deno.serve(async (req: Request) => {
       const email = cleanEmail(b.email);
       const password = String(b.password ?? "");
       if (!email || !password) return fail(400, "Enter your email and password.");
+      // Owner sign in is PIN only: the owner account opens through /auth/owner with a verified PIN session.
+      if (OWNER_EMAILS.includes(email)) return fail(403, "The owner signs in with the owner PIN. Use the Owner login tab.", "OWNER_PIN_ONLY");
       const { data: user } = await db.from("users").select("*").eq("email", email).maybeSingle();
       if (!user) {
         await hashPassword(password); // keep timing similar whether or not the account exists
